@@ -77,10 +77,11 @@ install_relay() {
 
   id -u "$user" >/dev/null 2>&1 ||
     useradd --system --no-create-home --shell "$(command -v nologin || echo /bin/false)" "$user"
-  install -d -m 0755 "${binary%/*}"
+  # The Relay owns its binary's directory so it can upgrade itself without root.
+  install -d -m 0755 -o "$user" -g "$user" "${binary%/*}"
   install -d -m 0750 -o root -g "$user" "$config_dir"
   install -d -m 0700 -o "$user" -g "$user" "$state_dir"
-  install -m 0755 "$work/nami-relay" "$binary.new"
+  install -m 0755 -o "$user" -g "$user" "$work/nami-relay" "$binary.new"
   mv -f "$binary.new" "$binary"
   install -m 0755 "$work/manager" "$manager"
 
