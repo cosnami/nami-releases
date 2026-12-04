@@ -33,7 +33,7 @@ services:
 
   panel:
     <<: *service
-    image: ghcr.io/cosnami/nami-panel:1.7.1
+    image: ghcr.io/cosnami/nami-panel:1.8.0
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
